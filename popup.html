@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>케이브덕 신작 필터</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="icon48.png" width="34" height="34" alt=""><h1>케이브덕 신작 필터</h1>
+<label class="switch"><input type="checkbox" id="enabled" aria-label="신작 필터 켜기"><i></i></label></header>
+<section id="info">
+<div class="row"><b id="stats" aria-live="polite">신작 탭 확인 중</b><button id="reload" hidden>다시 조회</button></div>
+<div id="hint"></div>
+</section>
+<form id="rules">
+<div class="row"><h2>숨김 조건</h2><small>하나만 충족해도 숨김</small></div>
+<div class="row"><label><input id="byCount" type="checkbox">24시간 내 신작</label><label><input id="minimum" type="number" required min="1" max="999" aria-label="신작 수">개 이상</label></div>
+<div class="row"><label><input id="byMean" type="checkbox">공개작 평균 대화수</label><label><input id="ceiling" type="number" required min="0" max="100000000" aria-label="평균 대화수">회 이하</label></div>
+<label class="strict"><input id="strict" type="checkbox">판정할 수 없는 카드도 숨기기</label>
+<p>제작자의 공개작이 1개여도 평균 기준을 적용합니다. 목록 확인 중에는 카드가 잠시 가려집니다.</p>
+<div class="row"><button id="reset" type="button">기본값</button><button class="save" type="submit" id="save">조건 저장</button></div>
+</form>
+<section class="lower">
+<div class="tabs"><button id="results" aria-pressed="true">숨김 내역</button><button id="except" aria-pressed="false">항상 표시</button></div>
+<div id="list"></div>
+</section>
+<footer>이 브라우저에만 적용 · 계정 차단 목록 유지</footer>
+<script src="rules.js"></script><script src="popup.js"></script>
+</body></html>

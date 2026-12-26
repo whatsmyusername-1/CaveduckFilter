@@ -1,0 +1,10 @@
+/* Conceal pending art while keeping grid height for infinite scrolling. */
+html[data-cdf] main section .grid > div:not(dialog *,[role=dialog] *):has(> a[href*="/characters/"]):not([data-cdf-card]),
+html[data-cdf] [data-cdf-card="wait"] {
+  background-color:rgba(129,145,166,.12)!important; border-radius:12px;
+}
+html[data-cdf] main section .grid > div:not(dialog *,[role=dialog] *,[data-cdf-card]) > a[href*="/characters/"],
+html[data-cdf] [data-cdf-card="wait"] > * { visibility:hidden!important; }
+html[data-cdf] [data-cdf-card="count"],
+html[data-cdf] [data-cdf-card="mean"],
+html[data-cdf] [data-cdf-card="uncertain"] {display:none!important}
